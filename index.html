@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monthly Teaching Sessions Report</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#f0f2f5;min-height:100vh;padding:24px 16px}
+.fw{background:#fff;border-radius:12px;overflow:hidden;max-width:680px;margin:0 auto;box-shadow:0 1px 4px rgba(0,0,0,0.1)}
+.fh{background:#1a3a6b;padding:1.5rem 1.75rem}
+.fh h1{color:#fff;font-size:20px;font-weight:600;margin-bottom:4px}
+.fh p{color:rgba(255,255,255,0.65);font-size:13px}
+.fb{padding:1.5rem 1.75rem}
+.sec{background:#f8f9fa;border-radius:8px;padding:1.25rem;margin-bottom:1rem;border:1px solid #e9ecef}
+.stitle{font-size:11px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:.06em;margin-bottom:1rem}
+.field{margin-bottom:1rem}
+.field:last-child{margin-bottom:0}
+.field label{display:block;font-size:13px;font-weight:600;color:#333;margin-bottom:6px}
+.req{color:#dc3545}
+.hint{font-size:11px;color:#999;margin-bottom:8px}
+select,input[type=number]{width:100%;padding:8px 10px;border:1px solid #ddd;border-radius:6px;font-size:14px;color:#333;background:#fff}
+select:focus,input:focus{outline:none;border-color:#1a3a6b}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cb-group{display:flex;flex-wrap:wrap;gap:7px}
+.cb-pill{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #ddd;border-radius:20px;padding:5px 13px;cursor:pointer;font-size:13px;color:#333;user-select:none;transition:all .15s}
+.cb-pill input{width:14px;height:14px;accent-color:#1a3a6b;cursor:pointer}
+.cb-pill.checked{background:#e8f0fe;border-color:#1a3a6b;color:#1a3a6b}
+.day-group{display:flex;flex-wrap:wrap;gap:5px}
+.day-pill{display:flex;align-items:center;gap:5px;background:#fff;border:1px solid #ddd;border-radius:20px;padding:4px 11px;cursor:pointer;font-size:12px;color:#666;user-select:none;transition:all .15s}
+.day-pill input{width:13px;height:13px;accent-color:#1a3a6b;cursor:pointer}
+.day-pill.checked{background:#e6f4ea;border-color:#1D9E75;color:#085041}
+.btn-row{display:flex;gap:10px;justify-content:flex-end;margin-top:1.25rem}
+.btn-sub{background:#1a3a6b;color:#fff;border:none;border-radius:8px;padding:10px 24px;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px}
+.btn-sub:disabled{opacity:.5;cursor:not-allowed}
+.btn-clr{background:#fff;border:1px solid #ddd;border-radius:8px;padding:10px 16px;font-size:14px;color:#666;cursor:pointer}
+.spinner{width:14px;height:14px;border:2px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.err-msg{display:none;background:#fce8e8;color:#791F1F;border:1px solid #f5c6c6;border-radius:8px;padding:12px 16px;font-size:13px;margin-top:12px}
+.ty-page{display:none;text-align:center;padding:2.5rem 1.5rem}
+.ty-icon{width:72px;height:72px;background:#e6f4ea;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;font-size:36px}
+.ty-title{font-size:22px;font-weight:700;color:#1a3a6b;margin-bottom:8px}
+.ty-sub{font-size:14px;color:#666;margin-bottom:1.75rem;line-height:1.6}
+.ty-card{background:#f8f9fa;border-radius:10px;border:1px solid #e9ecef;padding:1.25rem;text-align:left;margin-bottom:1rem}
+.ty-card-title{font-size:11px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px}
+.ty-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #e9ecef;font-size:13px}
+.ty-row:last-child{border-bottom:none}
+.ty-row span:first-child{color:#666}
+.ty-row span:last-child{font-weight:600;color:#333}
+.ty-total{background:#1a3a6b;color:#fff;border-radius:8px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;font-size:15px}
+.ty-total span:last-child{font-size:26px;font-weight:700}
+.btn-new{background:#1a3a6b;color:#fff;border:none;border-radius:8px;padding:11px 28px;font-size:14px;font-weight:600;cursor:pointer}
+@media(max-width:500px){.two-col{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="fw">
+  <div class="fh">
+    <h1>Monthly Teaching Sessions Report</h1>
+    <p>Complete all required fields for each week you taught</p>
+  </div>
+  <div class="fb">
+
+    <div id="form-body">
+      <div class="sec">
+        <div class="stitle">General</div>
+        <div class="two-col">
+          <div class="field">
+            <label>Teacher Name <span class="req">*</span></label>
+            <select id="teacher"><option value="">Select...</option></select>
+          </div>
+          <div class="field">
+            <label>Month <span class="req">*</span></label>
+            <select id="month">
+              <option value="">Select...</option>
+              <option>January</option><option>February</option><option>March</option>
+              <option>April</option><option>May</option><option>June</option>
+              <option>July</option><option>August</option><option>September</option>
+              <option>October</option><option>November</option><option>December</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div id="weeks-container"></div>
+      <div class="btn-row">
+        <button class="btn-clr" onclick="clearForm()">Clear form</button>
+        <button class="btn-sub" id="btn-sub" onclick="submitForm()">
+          <span id="btn-label">Submit report</span>
+        </button>
+      </div>
+      <div class="err-msg" id="err-msg"></div>
+    </div>
+
+    <div class="ty-page" id="ty-page">
+      <div class="ty-icon">✓</div>
+      <div class="ty-title">Report Submitted!</div>
+      <div class="ty-sub" id="ty-sub"></div>
+      <div class="ty-card">
+        <div class="ty-card-title">Submission Summary</div>
+        <div id="ty-details"></div>
+      </div>
+      <div class="ty-total">
+        <span>Total lessons this month</span>
+        <span id="ty-total-num">0</span>
+      </div>
+      <button class="btn-new" onclick="submitAnother()">Submit another report</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxtIU_MrWDitGaDK-0Akp-IB0jaoE6Vbv74R0I8rLesvmOZD5P_z6M7ypi0XwIWRbCBgw/exec';
+var TEACHERS = [
+  'Ms. Aynur','Mr. Reza','Mr. Behi','Ms. Arzu',
+  'Ms. Niki','Ms. Fairy','Ms. Aisan','Ms. Rozhan',
+  'Ms. Nargis','Ms. Pardis','Ms. Neda','Mr. Kiyan',
+  'Ms. Melisa','Ms. Farah'
+];
+var DAYS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+var LANGS = ['English','Italian','German'];
+var LANG_IDS = ['en','it','de'];
+
+function init(){
+  var sel = document.getElementById('teacher');
+  var html = '<option value="">Select...</option>';
+  for(var i=0;i<TEACHERS.length;i++) html += '<option>'+TEACHERS[i]+'</option>';
+  sel.innerHTML = html;
+  buildWeeks();
+}
+
+function buildWeeks(){
+  var c = document.getElementById('weeks-container');
+  var html = '';
+  for(var w=1;w<=4;w++){
+    var opt = w>=3;
+    html += '<div class="sec">';
+    html += '<div class="stitle">Week '+w+(opt?' <span style="font-weight:400;opacity:.6">(if applicable)</span>':'')+'</div>';
+    html += '<div class="field">';
+    html += '<label>Type of Class'+(opt?'':'<span class="req"> *</span>')+'</label>';
+    html += '<div class="hint">You may select both if you teach both types</div>';
+    html += '<div class="cb-group">';
+    html += '<label class="cb-pill" id="pill-w'+w+'-private"><input type="checkbox" id="w'+w+'-private" onchange="togglePill(this)"> Private Class</label>';
+    html += '<label class="cb-pill" id="pill-w'+w+'-group"><input type="checkbox" id="w'+w+'-group" onchange="togglePill(this)"> Group Class</label>';
+    html += '</div></div>';
+    html += '<div class="two-col">';
+    html += '<div class="field"><label>Language Taught <span class="req">*</span></label>';
+    html += '<div class="cb-group" style="flex-direction:column;gap:6px;margin-top:4px">';
+    for(var i=0;i<LANGS.length;i++){
+      html += '<label class="cb-pill" id="pill-w'+w+'-lang-'+LANG_IDS[i]+'"><input type="checkbox" id="w'+w+'-lang-'+LANG_IDS[i]+'" onchange="togglePill(this)"> '+LANGS[i]+'</label>';
+    }
+    html += '</div></div>';
+    html += '<div class="field"><label>Number of Lessons <span class="req">*</span></label>';
+    html += '<input type="number" id="w'+w+'-lessons" min="0" max="99" placeholder="0">';
+    html += '</div></div>';
+    html += '<div class="field"><label>Teaching Days'+(opt?'':'<span class="req"> *</span>')+'</label>';
+    html += '<div class="day-group" style="margin-top:6px">';
+    for(var d=0;d<DAYS.length;d++){
+      html += '<label class="day-pill" id="pill-w'+w+'-day-'+d+'"><input type="checkbox" id="w'+w+'-day-'+d+'" onchange="togglePill(this)"> '+DAYS[d]+'</label>';
+    }
+    html += '</div></div></div>';
+  }
+  c.innerHTML = html;
+}
+
+function togglePill(input){
+  if(input.checked) input.parentElement.classList.add('checked');
+  else input.parentElement.classList.remove('checked');
+}
+
+function showErr(msg){
+  var e = document.getElementById('err-msg');
+  e.textContent = msg;
+  e.style.display = 'block';
+  setTimeout(function(){ e.style.display='none'; }, 4000);
+}
+
+function setLoading(on){
+  var btn = document.getElementById('btn-sub');
+  var lbl = document.getElementById('btn-label');
+  btn.disabled = on;
+  lbl.textContent = on ? 'Sending...' : 'Submit report';
+  var sp = btn.querySelector('.spinner');
+  if(on && !sp){ var s=document.createElement('div'); s.className='spinner'; btn.insertBefore(s,lbl); }
+  if(!on && sp) sp.parentNode.removeChild(sp);
+}
+
+function clearForm(){
+  document.getElementById('teacher').value = '';
+  document.getElementById('month').value = '';
+  var cbs = document.querySelectorAll('input[type=checkbox]');
+  for(var i=0;i<cbs.length;i++){ cbs[i].checked=false; cbs[i].parentElement.classList.remove('checked'); }
+  var nums = document.querySelectorAll('input[type=number]');
+  for(var i=0;i<nums.length;i++) nums[i].value = '';
+  document.getElementById('err-msg').style.display = 'none';
+}
+
+function showThankYou(data){
+  document.getElementById('form-body').style.display = 'none';
+  document.getElementById('ty-page').style.display = 'block';
+  document.getElementById('ty-sub').textContent = 'Thank you, '+data.teacher+'. Your report for '+data.month+' '+data.year+' has been successfully recorded.';
+  document.getElementById('ty-total-num').textContent = data.totalLessons;
+  var html = '';
+  for(var i=0;i<data.weeks.length;i++){
+    var w = data.weeks[i];
+    html += '<div class="ty-row"><span>Week '+w.week+'</span><span>'+w.lessons+' lessons';
+    if(w.langs.length) html += ' &mdash; '+w.langs.join(', ');
+    if(w.types.length) html += ' ('+w.types.join(', ')+')';
+    html += '</span></div>';
+  }
+  document.getElementById('ty-details').innerHTML = html;
+}
+
+function submitAnother(){
+  document.getElementById('ty-page').style.display = 'none';
+  document.getElementById('form-body').style.display = 'block';
+  clearForm();
+}
+
+function submitForm(){
+  var teacher = document.getElementById('teacher').value;
+  var month = document.getElementById('month').value;
+  if(!teacher||!month){ showErr('Please select a teacher and month.'); return; }
+
+  var totalLessons = 0;
+  var weeks = [];
+  for(var w=1;w<=4;w++){
+    var lessons = parseInt(document.getElementById('w'+w+'-lessons').value)||0;
+    var langs = [];
+    for(var i=0;i<LANG_IDS.length;i++){
+      if(document.getElementById('w'+w+'-lang-'+LANG_IDS[i]).checked) langs.push(LANGS[i]);
+    }
+    var days = [];
+    for(var d=0;d<DAYS.length;d++){
+      if(document.getElementById('w'+w+'-day-'+d).checked) days.push(DAYS[d]);
+    }
+    var types = [];
+    if(document.getElementById('w'+w+'-private').checked) types.push('Private');
+    if(document.getElementById('w'+w+'-group').checked) types.push('Group');
+    if(lessons>0){ totalLessons+=lessons; weeks.push({week:w,lessons:lessons,langs:langs,days:days,types:types}); }
+  }
+  if(totalLessons===0){ showErr('Please enter lessons for at least one week.'); return; }
+
+  var record = {
+    teacher:teacher, month:month,
+    year:new Date().getFullYear(),
+    totalLessons:totalLessons,
+    weeks:weeks,
+    submittedAt:new Date().toISOString()
+  };
+
+  setLoading(true);
+  fetch(SCRIPT_URL, {
+    method:'POST',
+    mode:'no-cors',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(record)
+  })
+  .then(function(){
+    setLoading(false);
+    showThankYou(record);
+  })
+  .catch(function(err){
+    showErr('Connection error. Please try again.');
+    setLoading(false);
+  });
+}
+
+init();
+</script>
+</body>
+</html>
